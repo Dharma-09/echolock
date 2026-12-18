@@ -1,10 +1,46 @@
-# Echolock
+<h1 align="center">Echolock</h1>
 
-**Your Mac locks itself when you walk away. No camera, no Bluetooth, nothing to buy.**
+<p align="center"><b>Your Mac locks itself when you walk away. No camera, no Bluetooth, nothing to buy.</b></p>
+
+<p align="center">
+  <a href="https://github.com/Dharma-09/echolock/releases/latest"><img src="https://img.shields.io/github/v/release/Dharma-09/echolock?label=download&color=0a84ff" alt="Latest release"></a>
+  <a href="https://github.com/Dharma-09/echolock/actions/workflows/build.yml"><img src="https://github.com/Dharma-09/echolock/actions/workflows/build.yml/badge.svg" alt="Build"></a>
+  <img src="https://img.shields.io/badge/macOS-13%2B-1d1d1f" alt="macOS 13 or later">
+  <img src="https://img.shields.io/badge/Apple%20silicon%20%26%20Intel-universal-1d1d1f" alt="Universal">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-30d158" alt="MIT licence"></a>
+  <a href="https://github.com/Dharma-09/echolock/stargazers"><img src="https://img.shields.io/github/stars/Dharma-09/echolock?style=flat&color=ff9f0a" alt="Stars"></a>
+</p>
+
+<p align="center">
+  <img src="docs/how-it-works.svg" width="720" alt="Left: a person at a laptop makes the echo of the tone wobble, so the Mac stays unlocked. Right: an empty room gives a steady echo, so the Mac locks.">
+</p>
 
 Echolock plays a tone too high for most people to hear through your MacBook's speakers and listens to its echo with the built-in microphone, like a bat. Someone sitting at a laptop is never perfectly still, so the echo wobbles. An empty room gives a steady echo. When the echo goes still, Echolock locks your Mac.
 
 Free and open source, from [studio nine](https://getstudionine.com). Native Swift and SwiftUI.
+
+## Install
+
+**Homebrew** (recommended):
+
+```sh
+brew tap dharma-09/studionine https://github.com/Dharma-09/studionine
+brew install --cask echolock
+```
+
+**Or download** the `.dmg` from the [latest release](https://github.com/Dharma-09/echolock/releases/latest), open it and drag Echolock to Applications.
+
+**First launch.** Echolock isn't notarised by Apple yet, so macOS may block it the first time. Open it once, then go to **System Settings > Privacy & Security** and click **Open Anyway**. Or run:
+
+```sh
+xattr -dr com.apple.quarantine "/Applications/Echolock.app"
+```
+
+**Permission and setup.** Open Echolock and click **Calibrate…**. macOS asks for Microphone access; sound is analysed on your Mac and never recorded or sent.
+
+**Update** with `brew upgrade --cask echolock`. **Remove** with `brew uninstall --cask --zap echolock`.
+
+Requires macOS 13 Ventura or later. Universal: runs natively on Apple silicon and Intel.
 
 ## How it behaves
 
@@ -32,10 +68,6 @@ swift run sonar-probe          # or: swift run sonar-probe 19000
 
 It prints the tone level, signal-to-noise and the presence score twice a second. Sit still for 10 seconds, then walk away: the score should drop clearly.
 
-## Install
-
-Download the `.dmg` from [Releases](../../releases). A Homebrew cask in the [studio nine tap](https://github.com/Dharma-09/studionine) follows the first release. Echolock is not notarised yet, so the first time, open it, then click **Open Anyway** in System Settings > Privacy & Security.
-
 ## Good to know
 
 - **The microphone indicator.** macOS shows an orange dot while any app uses the microphone. With Echolock you'll see it only while you're away from the keyboard.
@@ -54,6 +86,25 @@ The idea comes from research at Northwestern University and the University of Mi
 swift test                  # DSP and decision tests (macOS or Linux)
 ./scripts/build-app.sh      # builds dist/Echolock.app and a .dmg (macOS)
 ```
+
+## Screenshots
+
+<!-- Add real screenshots to docs/ and list them here, for example:
+<img src="docs/menu.png" width="360" alt="The menu bar panel"> -->
+
+Screenshots of the menu bar panel and settings are coming. Want to help? Open a pull request with yours.
+
+## Contributing
+
+Issues and pull requests are welcome. Run `swift test` before you open one; the core tests run on macOS and Linux.
+
+## Star history
+
+<a href="https://star-history.com/#Dharma-09/echolock&Date">
+  <img src="https://api.star-history.com/svg?repos=Dharma-09/echolock&type=Date" alt="Star history chart" width="600">
+</a>
+
+If Echolock is useful to you, a star helps other people find it.
 
 ## Licence
 
