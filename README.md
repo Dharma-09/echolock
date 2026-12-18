@@ -22,7 +22,10 @@
 
 Echolock plays a tone too high for most people to hear through your MacBook's speakers and listens to its echo with the built-in microphone, like a bat. Someone sitting at a laptop is never perfectly still, so the echo wobbles. An empty room gives a steady echo. When the echo goes still, Echolock locks your Mac.
 
-Free and open source, from [studio nine](https://getstudionine.com). Native Swift and SwiftUI.
+**Free to use** and open source, from [studio nine](https://getstudionine.com/?ref=echolock). Native Swift and SwiftUI.
+
+> **Like Echolock? Get studio nine.** Nine more small Mac apps that each do one thing well: a home for the MacBook notch, window snapping, a quieter menu bar, screen capture and more. Free for 7 days, then US$9.99 once for all of them.
+> **[getstudionine.com →](https://getstudionine.com/?ref=echolock)**
 
 ## Install
 

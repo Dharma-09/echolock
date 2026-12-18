@@ -140,6 +140,7 @@ struct MenuView: View {
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
                 .fixedSize(horizontal: false, vertical: true)
+            StudioNineFooter(app: "Echolock")
         }
         .padding(14)
         .frame(width: 310)
@@ -183,5 +184,20 @@ struct PresenceMeter: View {
             }
         }
         .accessibilityLabel(score >= threshold ? "Echolock hears you" : "Echolock thinks you're away")
+    }
+}
+
+/// "Free to use" with a link to the studio nine apps.
+struct StudioNineFooter: View {
+    let app: String
+
+    var body: some View {
+        HStack(spacing: 4) {
+            Text("\(app) is free to use.")
+                .foregroundStyle(.secondary)
+            Link("Get studio nine →", destination: URL(string: "https://getstudionine.com/?ref=\(app.lowercased())")!)
+                .help("More small Mac apps from studio nine")
+        }
+        .font(.caption)
     }
 }
