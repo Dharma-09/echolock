@@ -7,6 +7,12 @@ import SwiftUI
 enum Main {
     @MainActor
     static func main() {
+        if let demo = Showcase.demoRequest {
+            let monitor = Monitor(preview: ())
+            Showcase.record(path: demo.path, dark: demo.dark, duration: 13, step: { EcholockDemo.step(monitor, at: $0) }) {
+                MenuView().environmentObject(monitor)
+            }
+        }
         if let shot = Showcase.request {
             Showcase.run(path: shot.path, dark: shot.dark) {
                 MenuView().environmentObject(Monitor(preview: ()))

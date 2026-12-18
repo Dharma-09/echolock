@@ -89,6 +89,13 @@ final class Monitor: ObservableObject {
         snr = 28
     }
 
+    /// For `--demo`: shows the given status and presence score.
+    func previewShow(_ status: Status, score: Double?) {
+        guard isPreview else { return }
+        if self.status != status { self.status = status }
+        self.score = score
+    }
+
     init() {
         isPreview = false
         let defaults = UserDefaults.standard
