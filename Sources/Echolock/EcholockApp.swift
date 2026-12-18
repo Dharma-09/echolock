@@ -40,6 +40,14 @@ struct EcholockApp: App {
                 .frame(width: 440, height: 360)
         }
         .windowResizability(.contentSize)
+
+        Window("Echolock Settings", id: "settings") {
+            SettingsView()
+                .environmentObject(monitor)
+                .frame(minWidth: 640, minHeight: 460)
+        }
+        .windowToolbarStyle(.unified)
+        .defaultSize(width: 680, height: 500)
     }
 }
 
@@ -111,24 +119,6 @@ struct MenuView: View {
 
             Divider()
 
-            Picker("When you leave", selection: $monitor.leaveAction) {
-                ForEach(LeaveAction.allCases) { Text($0.title).tag($0) }
-            }
-            Picker("After you've been away", selection: $monitor.awayDuration) {
-                Text("5 seconds").tag(5.0)
-                Text("8 seconds").tag(8.0)
-                Text("15 seconds").tag(15.0)
-                Text("30 seconds").tag(30.0)
-            }
-            Picker("Listen after idle for", selection: $monitor.idleBeforeListening) {
-                Text("10 seconds").tag(10.0)
-                Text("20 seconds").tag(20.0)
-                Text("1 minute").tag(60.0)
-                Text("2 minutes").tag(120.0)
-            }
-
-            Divider()
-
             HStack {
                 if monitor.pausedUntil == nil {
                     Menu("Pause") {
@@ -143,12 +133,9 @@ struct MenuView: View {
                 Button("Calibrate…") { showCalibration() }
                 Spacer()
                 Menu {
-                    Toggle("Open at Login", isOn: $monitor.launchAtLogin)
-                    Picker("Tone", selection: $monitor.frequency) {
-                        Text("18 kHz").tag(18_000.0)
-                        Text("19 kHz").tag(19_000.0)
-                        Text("20 kHz (default)").tag(20_000.0)
-                        Text("21 kHz").tag(21_000.0)
+                    Button("Settings…") {
+                        openWindow(id: "settings")
+                        NSApp.activate(ignoringOtherApps: true)
                     }
                     Divider()
                     Button("Quit Echolock") { NSApp.terminate(nil) }
