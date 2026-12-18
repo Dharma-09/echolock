@@ -24,6 +24,7 @@ final class Monitor: ObservableObject {
         didSet {
             defaults.set(idleBeforeListening, forKey: "idleBeforeListening")
             decider.settings.idleBeforeListening = idleBeforeListening
+            refresh()
         }
     }
     @Published var leaveAction: LeaveAction { didSet { defaults.set(leaveAction.rawValue, forKey: "leaveAction") } }
@@ -65,6 +66,7 @@ final class Monitor: ObservableObject {
         case calibrating
     }
 
+    let isPreview: Bool
     let engine = SonarEngine()
     private var decider = AwayDecider()
     private var scorer = PresenceScorer(window: 2)
@@ -73,7 +75,22 @@ final class Monitor: ObservableObject {
     /// While calibrating, readings go here instead of to the decider.
     var calibrationSink: ((Double?, Double?) -> Void)?
 
+    /// For screenshots (`--showcase`): sample "You're here" state. Starts no audio and no timers.
+    init(preview: Void) {
+        isPreview = true
+        enabled = true
+        awayDuration = 8
+        idleBeforeListening = 20
+        leaveAction = .lock
+        frequency = 20_000
+        calibration = Calibration(presentScore: 0.09, awayScore: 0.012, frequency: 20_000)
+        status = .present
+        score = 0.06
+        snr = 28
+    }
+
     init() {
+        isPreview = false
         let defaults = UserDefaults.standard
         defaults.register(defaults: ["enabled": true, "awayDuration": 8.0, "idleBeforeListening": 20.0, "frequency": 20_000.0])
         enabled = defaults.bool(forKey: "enabled")
@@ -86,7 +103,6 @@ final class Monitor: ObservableObject {
         decider.settings.idleBeforeListening = idleBeforeListening
         engine.frequency = frequency
         engine.onReading = { [weak self] reading in self?.handle(reading) }
-        timer = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in self?.refresh() }
         let center = DistributedNotificationCenter.default()
         center.addObserver(forName: .init("com.apple.screenIsLocked"), object: nil, queue: .main) { [weak self] _ in
             self?.screenLocked = true
@@ -103,6 +119,7 @@ final class Monitor: ObservableObject {
         NSWorkspace.shared.notificationCenter.addObserver(
             forName: NSWorkspace.screensDidWakeNotification, object: nil, queue: .main
         ) { [weak self] _ in self?.screenLocked = false; self?.decider.reset(); self?.refresh() }
+        refresh()
     }
 
     // MARK: - Main loop
@@ -112,7 +129,41 @@ final class Monitor: ObservableObject {
         CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: CGEventType(rawValue: ~0)!)
     }
 
+    /// Works out what to do now, then sleeps until something could have changed.
     func refresh() {
+        guard !isPreview else { return }
+        update()
+        scheduleNext()
+    }
+
+    /// Wakes only when needed, to save battery: four times a second while the
+    /// microphone is listening; otherwise once, at the moment the Mac could have been
+    /// idle long enough to start listening. Off, locked or waiting for calibration, it
+    /// doesn't wake at all: settings, unlock and wake notifications call `refresh`.
+    private func scheduleNext() {
+        let interval: TimeInterval?
+        switch status {
+        case .off, .locked, .needsCalibration, .calibrating:
+            interval = nil
+        case .paused:
+            interval = pausedUntil.map { max(1, $0.timeIntervalSinceNow) }
+        case .problem:
+            interval = 10
+        case .inUse where !engine.isRunning:
+            interval = max(0.5, idleBeforeListening - Self.idleSeconds)
+        default:
+            interval = 0.25
+        }
+        timer?.invalidate()
+        timer = nil
+        guard let interval else { return }
+        let next = Timer(timeInterval: interval, repeats: false) { [weak self] _ in self?.refresh() }
+        next.tolerance = interval < 1 ? 0.05 : interval * 0.1
+        RunLoop.main.add(next, forMode: .common)
+        timer = next
+    }
+
+    private func update() {
         if status == .calibrating { return }
         if let until = pausedUntil, until <= Date() { pausedUntil = nil }
 
