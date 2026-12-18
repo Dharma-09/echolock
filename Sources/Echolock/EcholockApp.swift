@@ -4,6 +4,18 @@ import SonarDSP
 import SwiftUI
 
 @main
+enum Main {
+    @MainActor
+    static func main() {
+        if let shot = Showcase.request {
+            Showcase.run(path: shot.path, dark: shot.dark) {
+                MenuView().environmentObject(Monitor(preview: ()))
+            }
+        }
+        EcholockApp.main()
+    }
+}
+
 struct EcholockApp: App {
     @StateObject private var monitor = Monitor()
 
@@ -67,24 +79,29 @@ struct MenuView: View {
                 Toggle("", isOn: $monitor.enabled).toggleStyle(.switch).labelsHidden()
             }
 
-            VStack(alignment: .leading, spacing: 3) {
-                Text(monitor.statusText.title).font(.subheadline.weight(.semibold))
-                if !monitor.statusText.detail.isEmpty {
-                    Text(monitor.statusText.detail)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
+            VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(monitor.statusText.title).font(.subheadline.weight(.semibold))
+                    if !monitor.statusText.detail.isEmpty {
+                        Text(monitor.statusText.detail)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+
+                if let score = monitor.score, let cal = monitor.calibration {
+                    PresenceMeter(score: score, threshold: cal.threshold, away: cal.awayScore, present: cal.presentScore)
+                }
+
+                if monitor.status == .needsCalibration {
+                    Button("Calibrate…") { showCalibration() }
+                        .prominentButton()
                 }
             }
-
-            if let score = monitor.score, let cal = monitor.calibration {
-                PresenceMeter(score: score, threshold: cal.threshold, away: cal.awayScore, present: cal.presentScore)
-            }
-
-            if monitor.status == .needsCalibration {
-                Button("Calibrate…") { showCalibration() }
-                    .buttonStyle(.borderedProminent)
-            }
+            .padding(10)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .glassCard(cornerRadius: 14)
 
             Divider()
 
@@ -144,6 +161,7 @@ struct MenuView: View {
         }
         .padding(14)
         .frame(width: 310)
+        .glassGroup()
     }
 
     private func showCalibration() {

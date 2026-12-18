@@ -11,19 +11,35 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-15
+    # macOS 26 with Xcode 26, so the app is built with Liquid Glass.
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Use the newest Xcode
+        run: |
+          x="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)"
+          if [ -n "$x" ]; then sudo xcode-select -s "$x"; fi
+          sw_vers; xcodebuild -version; swift --version
       - name: Test
         run: swift test
       - name: Build app
         run: ./scripts/build-app.sh
+      - name: Screenshots
+        # The app shows its menu in a window and saves a picture of it, light and dark.
+        run: |
+          mkdir -p shots
+          dist/Echolock.app/Contents/MacOS/Echolock --showcase shots/echolock-light.png
+          dist/Echolock.app/Contents/MacOS/Echolock --showcase shots/echolock-dark.png --dark
       - uses: actions/upload-artifact@v4
         with:
           name: Echolock
           path: dist/*.dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: shots/*.png
       - name: Publish release
         # Bump VERSION on main to release: the tag and release are created here.
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

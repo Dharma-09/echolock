@@ -100,7 +100,7 @@ struct CalibrationView: View {
             case .intro:
                 Button("Cancel") { dismiss() }
                 Spacer()
-                Button("Start") { start() }.buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
+                Button("Start") { start() }.prominentButton().keyboardShortcut(.defaultAction)
             case .here, .leave, .away:
                 Spacer()
                 Button("Stop") { cancel(); phase = .intro }
@@ -109,13 +109,13 @@ struct CalibrationView: View {
                 Spacer()
                 if cal.isUsable {
                     Button("Done") { monitor.endCalibration(cal); dismiss() }
-                        .buttonStyle(.borderedProminent)
+                        .prominentButton()
                         .keyboardShortcut(.defaultAction)
                 }
             case .failed:
                 Button("Close") { dismiss() }
                 Spacer()
-                Button("Try Again") { phase = .intro }.buttonStyle(.borderedProminent)
+                Button("Try Again") { phase = .intro }.prominentButton()
             }
         }
     }
