@@ -15,6 +15,11 @@
   <img src="docs/how-it-works.svg" width="720" alt="Left: a person at a laptop makes the echo of the tone wobble, so the Mac stays unlocked. Right: an empty room gives a steady echo, so the Mac locks.">
 </p>
 
+<p align="center">
+  <a href="https://github.com/Dharma-09/echolock/raw/main/docs/echolock-demo.mp4"><b>▶ Watch the 30-second demo</b></a>
+  · <a href="https://github.com/Dharma-09/echolock/raw/main/docs/echolock-demo-vertical.mp4">vertical version</a>
+</p>
+
 Echolock plays a tone too high for most people to hear through your MacBook's speakers and listens to its echo with the built-in microphone, like a bat. Someone sitting at a laptop is never perfectly still, so the echo wobbles. An empty room gives a steady echo. When the echo goes still, Echolock locks your Mac.
 
 Free and open source, from [studio nine](https://getstudionine.com). Native Swift and SwiftUI.
