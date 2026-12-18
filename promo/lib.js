@@ -95,7 +95,7 @@ L.endCard = (ctx, W, H, t, a, { name, line, cmd, url, accent }) => {
   ctx.textBaseline = 'middle';
   ctx.fillText(cmd, W / 2, cy + 73);
   L.text(ctx, url, W / 2, cy + 180, { size: 30, weight: 500, color: 'rgba(255,255,255,0.6)' });
-  L.text(ctx, 'Free · Open source · MIT · from studio nine', W / 2, cy + 240, { size: 26, weight: 500, color: 'rgba(255,255,255,0.45)' });
+  L.text(ctx, 'Free to use  ·  More apps at getstudionine.com', W / 2, cy + 245, { size: 30, weight: 600, color: 'rgba(255,255,255,0.75)' });
   ctx.restore();
 };
 
