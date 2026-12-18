@@ -17,6 +17,7 @@
 
 <p align="center">
   <a href="https://github.com/Dharma-09/echolock/raw/main/docs/echolock-demo.mp4"><b>▶ Watch the 30-second demo</b></a>
+  · <a href="https://github.com/Dharma-09/echolock/raw/main/docs/echolock-ui.mp4">the real app (MP4)</a>
   · <a href="https://github.com/Dharma-09/echolock/raw/main/docs/echolock-demo-vertical.mp4">vertical version</a>
 </p>
 
@@ -80,6 +81,7 @@ It prints the tone level, signal-to-noise and the presence score twice a second.
 
 - **The microphone indicator.** macOS shows an orange dot while any app uses the microphone. With Echolock you'll see it only while you're away from the keyboard.
 - **Who can hear it.** Most adults can't hear 20 kHz. Children, some young adults and pets may. Lower tones (18–19 kHz) are easier for the speaker but easier to hear.
+- **Light on battery.** The microphone and tone run only while you're away from the keyboard. While you're using your Mac, Echolock wakes once, at the moment you could have been idle long enough. When it's off, paused or the screen is locked, it doesn't wake at all.
 - **Not a security guarantee.** It decides in seconds, not instantly, and a moving fan or a pet near the laptop can look like a person, which keeps it unlocked. Use it as a convenience on top of your password, not instead of one.
 
 ## How it works
@@ -97,10 +99,17 @@ swift test                  # DSP and decision tests (macOS or Linux)
 
 ## Screenshots
 
-<!-- Add real screenshots to docs/ and list them here, for example:
-<img src="docs/menu.png" width="360" alt="The menu bar panel"> -->
+<p align="center">
+  <img src="docs/echolock-ui.gif" width="360" alt="Echolock's menu: you're here, then a countdown when you walk away, then locked">
+</p>
 
-Screenshots of the menu bar panel and settings are coming. Want to help? Open a pull request with yours.
+<p align="center">
+  <img src="docs/echolock-light.png" width="360" alt="Echolock menu, light mode"> <img src="docs/echolock-dark.png" width="360" alt="Echolock menu, dark mode">
+</p>
+
+On macOS 26 Tahoe, Echolock uses Liquid Glass; on earlier macOS it keeps the classic look. [Download the demo video](https://github.com/Dharma-09/echolock/raw/main/docs/echolock-ui.mp4) (MP4).
+
+These are recorded from the real app on a macOS 26 build machine: `Echolock --showcase out.png [--dark]` saves a screenshot and `Echolock --demo out.mp4` records the demo.
 
 ## Contributing
 
