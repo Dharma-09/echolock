@@ -212,6 +212,7 @@ struct SettingsView: View {
         Form {
             Section {
                 LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—")
+                StudioNineUpdateRows()
             } footer: {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Sound is analysed on your Mac and never recorded or sent. Echolock is free and open source, from studio nine.")

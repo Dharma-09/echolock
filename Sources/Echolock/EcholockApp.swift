@@ -18,6 +18,7 @@ enum Main {
                 MenuView().environmentObject(Monitor(preview: ()))
             }
         }
+        StudioNineUpdate.shared.start(name: "Echolock")
         EcholockApp.main()
     }
 }
