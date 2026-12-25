@@ -30,6 +30,10 @@
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Echolock listens to the echo of an inaudible tone to notice when you walk away. Sound is analysed on your Mac and is never recorded or sent.</string>
+	<key>NSLocationUsageDescription</key>
+	<string>Echolock uses this only to read the name of your Wi-Fi network, so it can stay off in the places you trust. Your location is never read, stored or sent.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Echolock uses this only to read the name of your Wi-Fi network, so it can stay off in the places you trust. Your location is never read, stored or sent.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>Open source under the MIT licence. studio nine.</string>
 </dict>

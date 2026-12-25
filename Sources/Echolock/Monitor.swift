@@ -18,12 +18,11 @@ final class Monitor: ObservableObject {
     private let defaults = UserDefaults.standard
     @Published var enabled: Bool { didSet { defaults.set(enabled, forKey: "enabled"); refresh() } }
     @Published var awayDuration: Double {
-        didSet { defaults.set(awayDuration, forKey: "awayDuration"); decider.settings.awayDuration = awayDuration }
+        didSet { defaults.set(awayDuration, forKey: "awayDuration"); refresh() }
     }
     @Published var idleBeforeListening: Double {
         didSet {
             defaults.set(idleBeforeListening, forKey: "idleBeforeListening")
-            decider.settings.idleBeforeListening = idleBeforeListening
             refresh()
         }
     }
@@ -38,6 +37,25 @@ final class Monitor: ObservableObject {
     @Published var calibration: Calibration? {
         didSet { defaults.set(try? JSONEncoder().encode(calibration), forKey: "calibration") }
     }
+
+    @Published var places = TrustedPlaces() {
+        didSet {
+            guard places != oldValue, !isPreview else { return }
+            defaults.set(try? JSONEncoder().encode(places), forKey: "trustedPlaces")
+            networkChanged()
+        }
+    }
+    /// Don't lock while a video, a call or a presentation keeps the display awake.
+    @Published var holdForVideo = false {
+        didSet {
+            guard !isPreview else { return }
+            defaults.set(holdForVideo, forKey: "holdForVideo")
+            refresh()
+        }
+    }
+    /// The Wi-Fi network's name, or nil when there is none or macOS doesn't allow reading it.
+    @Published private(set) var network: String?
+    @Published private(set) var wifiPermission: WiFi.Permission = .unknown
 
     @Published private(set) var status: Status = .starting
     @Published private(set) var score: Double?
@@ -64,10 +82,13 @@ final class Monitor: ObservableObject {
         case away(remaining: Double)
         case locked
         case calibrating
+        case trusted(String)
+        case video
     }
 
     let isPreview: Bool
     let engine = SonarEngine()
+    private lazy var wifi = WiFi()
     private var decider = AwayDecider()
     private var scorer = PresenceScorer(window: 2)
     private var timer: Timer?
@@ -106,9 +127,10 @@ final class Monitor: ObservableObject {
         leaveAction = LeaveAction(rawValue: defaults.string(forKey: "leaveAction") ?? "") ?? .lock
         frequency = defaults.double(forKey: "frequency")
         calibration = defaults.data(forKey: "calibration").flatMap { try? JSONDecoder().decode(Calibration.self, from: $0) }
-        decider.settings.awayDuration = awayDuration
-        decider.settings.idleBeforeListening = idleBeforeListening
+        places = TrustedPlaces.decode(defaults.data(forKey: "trustedPlaces"))
+        holdForVideo = defaults.bool(forKey: "holdForVideo")
         engine.frequency = frequency
+        wifi.onChange = { [weak self] in self?.networkChanged() }
         engine.onReading = { [weak self] reading in self?.handle(reading) }
         let center = DistributedNotificationCenter.default()
         center.addObserver(forName: .init("com.apple.screenIsLocked"), object: nil, queue: .main) { [weak self] _ in
@@ -126,7 +148,7 @@ final class Monitor: ObservableObject {
         NSWorkspace.shared.notificationCenter.addObserver(
             forName: NSWorkspace.screensDidWakeNotification, object: nil, queue: .main
         ) { [weak self] _ in self?.screenLocked = false; self?.decider.reset(); self?.refresh() }
-        refresh()
+        networkChanged()
     }
 
     // MARK: - Main loop
@@ -150,14 +172,14 @@ final class Monitor: ObservableObject {
     private func scheduleNext() {
         let interval: TimeInterval?
         switch status {
-        case .off, .locked, .needsCalibration, .calibrating:
+        case .off, .locked, .needsCalibration, .calibrating, .trusted:
             interval = nil
         case .paused:
             interval = pausedUntil.map { max(1, $0.timeIntervalSinceNow) }
-        case .problem:
+        case .problem, .video:
             interval = 10
         case .inUse where !engine.isRunning:
-            interval = max(0.5, idleBeforeListening - Self.idleSeconds)
+            interval = max(0.5, decider.settings.idleBeforeListening - Self.idleSeconds)
         default:
             interval = 0.25
         }
@@ -178,6 +200,7 @@ final class Monitor: ObservableObject {
             if !enabled { return .off }
             if pausedUntil != nil { return .paused }
             if screenLocked { return .locked }
+            if case let .trusted(name) = places.place(network: network) { return .trusted(name) }
             guard let cal = calibration, cal.isUsable, cal.frequency == frequency else { return .needsCalibration }
             if let problem = engine.blockingProblem() { return .problem(problem.message) }
             return nil
@@ -189,7 +212,18 @@ final class Monitor: ObservableObject {
             return
         }
 
+        var usual = AwayDecider.Settings()
+        usual.awayDuration = awayDuration
+        usual.idleBeforeListening = idleBeforeListening
+        decider.settings = places.settings(usual, at: places.place(network: network))
+
         let idle = Self.idleSeconds
+        if holdForVideo, decider.shouldListen(idleSeconds: idle), ScreenInUse.now {
+            stopListening()
+            decider.reset()
+            status = .video
+            return
+        }
         if decider.shouldListen(idleSeconds: idle) {
             startListening()
         } else {
@@ -247,6 +281,25 @@ final class Monitor: ObservableObject {
         case .sleepDisplay: ScreenLock.sleepDisplay()
         }
     }
+
+    // MARK: - Trusted places
+
+    private func networkChanged() {
+        wifi.watch(places.enabled)
+        wifiPermission = wifi.permission
+        network = places.enabled ? wifi.network : nil
+        refresh()
+    }
+
+    func setTrustedPlaces(_ on: Bool) {
+        places.enabled = on
+        if on, wifiPermission == .unknown { wifi.askForPermission() }
+    }
+
+    func askForWiFiName() { wifi.askForPermission() }
+
+    /// How long until it locks here, for the menu's text.
+    var idleHere: Double { isPreview ? idleBeforeListening : decider.settings.idleBeforeListening }
 
     // MARK: - Pause
 

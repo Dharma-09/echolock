@@ -155,3 +155,39 @@ final class SonarDSPTests: XCTestCase {
         XCTAssertEqual(d.state, .inUse)
     }
 }
+
+final class TrustedPlacesTests: XCTestCase {
+    private var home: TrustedPlaces { TrustedPlaces(enabled: true, networks: ["Maple 42"]) }
+
+    func testPlaces() {
+        XCTAssertEqual(home.place(network: "Maple 42"), .trusted("Maple 42"))
+        XCTAssertEqual(home.place(network: "maple 42"), .elsewhere, "names must match exactly")
+        XCTAssertEqual(home.place(network: nil), .elsewhere, "an unknown name is never trusted")
+        XCTAssertEqual(TrustedPlaces(enabled: false, networks: ["Maple 42"]).place(network: "Maple 42"), .usual)
+        XCTAssertEqual(TrustedPlaces(enabled: true).place(network: "Cafe"), .usual)
+    }
+
+    func testStricterElsewhereNeverLoosens() {
+        var usual = AwayDecider.Settings()
+        usual.awayDuration = 30
+        usual.idleBeforeListening = 120
+        XCTAssertEqual(home.settings(usual, at: .elsewhere).awayDuration, 5)
+        XCTAssertEqual(home.settings(usual, at: .elsewhere).idleBeforeListening, 10)
+        XCTAssertEqual(home.settings(usual, at: .usual), usual)
+        usual.awayDuration = 3
+        XCTAssertEqual(home.settings(usual, at: .elsewhere).awayDuration, 3)
+        var easy = home
+        easy.stricterElsewhere = false
+        XCTAssertEqual(easy.settings(usual, at: .elsewhere), usual)
+    }
+
+    func testTrustForgetAndSave() throws {
+        var p = TrustedPlaces(enabled: true)
+        p.trust("Home"); p.trust("Home"); p.trust("")
+        XCTAssertEqual(p.networks, ["Home"])
+        XCTAssertEqual(TrustedPlaces.decode(try JSONEncoder().encode(p)), p)
+        p.forget("Home")
+        XCTAssertTrue(p.networks.isEmpty)
+        XCTAssertEqual(TrustedPlaces.decode(nil), TrustedPlaces())
+    }
+}

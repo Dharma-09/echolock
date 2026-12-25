@@ -54,7 +54,7 @@ struct EcholockApp: App {
 extension Monitor {
     var menuSymbol: String {
         switch status {
-        case .off, .paused: return "wave.3.right.circle"
+        case .off, .paused, .trusted, .video: return "wave.3.right.circle"
         case .away: return "figure.walk.departure"
         case .problem, .needsCalibration, .cannotHear: return "exclamationmark.circle"
         default: return "wave.3.right.circle.fill"
@@ -70,13 +70,15 @@ extension Monitor {
             return ("Paused", "Back on at \(until).")
         case .needsCalibration: return ("Calibrate to start", "Takes 30 seconds: sit for 10, then walk away.")
         case let .problem(text): return ("Can't listen", text)
-        case .inUse: return ("You're using your Mac", "Echolock listens only after \(Int(idleBeforeListening)) seconds without a key press or touch.")
+        case .inUse: return ("You're using your Mac", "Echolock listens only after \(Int(idleHere)) seconds without a key press or touch.")
         case .warmingUp: return ("Listening…", "Checking whether you're still here.")
         case .present: return ("You're here", "Listening while you're not typing.")
         case .cannotHear: return ("Can't hear the tone", "Turn the volume up. Echolock won't lock until it can hear.")
         case let .away(remaining): return ("You seem to be away", "Locking in \(Int(remaining.rounded(.up))) s. Touch any key to cancel.")
         case .locked: return ("Locked", "Waiting for you to come back.")
         case .calibrating: return ("Calibrating…", "")
+        case let .trusted(name): return ("In a trusted place", "It won't lock while you're on “\(name)”.")
+        case .video: return ("Something is playing", "It won't lock during a video, a call or a presentation.")
         }
     }
 }

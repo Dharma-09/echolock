@@ -24,7 +24,8 @@ targets += [
         name: "Echolock",
         dependencies: ["SonarDSP", "EcholockAudio"],
         path: "Sources/Echolock",
-        linkerSettings: [.linkedFramework("AppKit"), .linkedFramework("ServiceManagement")]
+        linkerSettings: [.linkedFramework("AppKit"), .linkedFramework("ServiceManagement"),
+                         .linkedFramework("CoreWLAN"), .linkedFramework("CoreLocation"), .linkedFramework("IOKit")]
     ),
     .executableTarget(
         name: "sonar-probe",

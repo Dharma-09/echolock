@@ -1,12 +1,13 @@
 import SwiftUI
 
 enum SettingsPane: String, CaseIterable, Identifiable {
-    case general, detection, calibration, about
+    case general, places, detection, calibration, about
     var id: Self { self }
 
     var title: String {
         switch self {
         case .general: "General"
+        case .places: "Trusted Places"
         case .detection: "Detection"
         case .calibration: "Calibration"
         case .about: "About"
@@ -16,6 +17,7 @@ enum SettingsPane: String, CaseIterable, Identifiable {
     var symbol: String {
         switch self {
         case .general: "gearshape"
+        case .places: "house"
         case .detection: "wave.3.right"
         case .calibration: "tuningfork"
         case .about: "info.circle"
@@ -25,6 +27,7 @@ enum SettingsPane: String, CaseIterable, Identifiable {
     var tint: Color {
         switch self {
         case .general: .gray
+        case .places: .green
         case .detection: .blue
         case .calibration: .orange
         case .about: .purple
@@ -64,6 +67,7 @@ struct SettingsView: View {
             Group {
                 switch pane {
                 case .general: general
+                case .places: places
                 case .detection: detection
                 case .calibration: calibration
                 case .about: about
@@ -104,6 +108,46 @@ struct SettingsView: View {
         }
     }
 
+    private var places: some View {
+        Form {
+            Section {
+                Toggle("Use trusted places", isOn: Binding(get: { monitor.places.enabled }, set: { monitor.setTrustedPlaces($0) }))
+                Toggle("Stricter everywhere else", isOn: $monitor.places.stricterElsewhere)
+                    .disabled(!monitor.places.enabled)
+            } footer: {
+                Text("On a trusted Wi-Fi network Echolock doesn't lock. Everywhere else it listens after 10 seconds and locks after 5, unless you chose less. Anyone can give a network the same name, so trust only names that are unusual.")
+                    .foregroundStyle(.secondary)
+            }
+            if monitor.places.enabled {
+                Section("Networks") {
+                    ForEach(monitor.places.networks, id: \.self) { name in
+                        LabeledContent {
+                            Button("Remove") { monitor.places.forget(name) }
+                        } label: {
+                            Label(name, systemImage: name == monitor.network ? "wifi" : "wifi.slash")
+                        }
+                    }
+                    if monitor.wifiPermission != .allowed {
+                        LabeledContent("Echolock can't read the network's name yet") {
+                            Button("Allow…") { monitor.askForWiFiName() }
+                        }
+                    } else if let name = monitor.network {
+                        if !monitor.places.networks.contains(name) {
+                            Button("Trust “\(name)”") { monitor.places.trust(name) }
+                        }
+                    } else {
+                        Text("Not on Wi-Fi now. Join a network to add it.").foregroundStyle(.secondary)
+                    }
+                }
+                Section {
+                } footer: {
+                    Text("macOS asks for Location because a network's name can tell where you are. Echolock reads only the name, and it stays on your Mac.")
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+    }
+
     private var detection: some View {
         Form {
             Section {
@@ -122,6 +166,12 @@ struct SettingsView: View {
                     Text("1 minute").tag(60.0)
                     Text("2 minutes").tag(120.0)
                 }
+            }
+            Section {
+                Toggle("Don't lock while something plays", isOn: $monitor.holdForVideo)
+            } footer: {
+                Text("Stays unlocked while a video, a call or a presentation keeps the display on, even if you leave.")
+                    .foregroundStyle(.secondary)
             }
             Section {
                 Picker("Tone", selection: $monitor.frequency) {
