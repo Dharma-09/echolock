@@ -3,11 +3,17 @@
 //
 //   swift run sonar-probe            # 20 kHz
 //   swift run sonar-probe 19000      # another frequency
+//   swift run sonar-probe lean-in    # can it hear someone come up behind you? Needs a helper.
 //
 // Sit still for 10 seconds, then walk away and watch "score" fall.
 import EcholockAudio
 import Foundation
 import SonarDSP
+
+if CommandLine.arguments.dropFirst().first == "lean-in" {
+    LeanIn.run()
+    RunLoop.main.run()
+}
 
 let frequency = CommandLine.arguments.dropFirst().first.flatMap(Double.init) ?? 20_000
 let engine = SonarEngine()

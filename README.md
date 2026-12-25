@@ -57,6 +57,8 @@ Requires macOS 13 Ventura or later. Universal: runs natively on Apple silicon an
 - **It locks after you've been gone for 8 seconds** (or 5, 15 or 30). Touch any key during the countdown to cancel.
 - **It fails safe.** If it can't hear its own tone (volume too low, music playing loudly, headphones in), it never locks. It just tells you why.
 - **It pauses itself** when audio goes to headphones, AirPods or an external speaker, and while the screen is locked or asleep.
+- **Trusted places.** On Wi-Fi networks you trust it doesn't lock; everywhere else it can lock sooner. macOS needs Location permission to give Echolock the network's name.
+- **Leaves films and calls alone**, if you switch that on: no locking while something keeps the display awake.
 - **Private.** Audio is reduced to one number every 50 ms on your Mac. Nothing is recorded, stored or sent.
 
 ## Set up
@@ -76,6 +78,11 @@ swift run sonar-probe          # or: swift run sonar-probe 19000
 ```
 
 It prints the tone level, signal-to-noise and the presence score twice a second. Sit still for 10 seconds, then walk away: the score should drop clearly.
+
+### Can echo tell that someone leans in?
+
+`swift run sonar-probe lean-in` (about 75 seconds, with a second person) measures whether the echo tells one person from
+two at your desk. A lean-in warning will be made only if it does.
 
 ## Good to know
 
