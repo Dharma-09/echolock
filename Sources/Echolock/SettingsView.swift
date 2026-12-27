@@ -217,6 +217,7 @@ struct SettingsView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Sound is analysed on your Mac and never recorded or sent. Echolock is free and open source, from studio nine.")
                         .foregroundStyle(.secondary)
+                    Link("How Echolock works →", destination: URL(string: "https://getstudionine.com/echolock")!)
                     Link("Get studio nine: more small Mac apps →", destination: URL(string: "https://getstudionine.com/?ref=echolock")!)
                 }
             }
