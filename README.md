@@ -25,7 +25,7 @@ Echolock plays a tone too high for most people to hear through your MacBook's sp
 
 **Free to use** and open source, from [studio nine](https://getstudionine.com/?ref=echolock). Native Swift and SwiftUI.
 
-> **Like Echolock? Get studio nine.** Nine more small Mac apps that each do one thing well: a home for the MacBook notch, window snapping, a quieter menu bar, screen capture and more. Free for 7 days, then US$9.99 once for all of them.
+> **Like Echolock? Get studio nine.** Nine more small Mac apps that each do one thing well: a home for the MacBook notch, window snapping, a quieter menu bar, screen capture and more. Free for 7 days, then US$9.99 once for all of them until 7 January 2027 (US$19.99 after that).
 > **[getstudionine.com →](https://getstudionine.com/?ref=echolock)**
 
 ## Install
