@@ -6,7 +6,7 @@
   <a href="https://github.com/Dharma-09/echolock/releases/latest"><img src="https://img.shields.io/github/v/release/Dharma-09/echolock?label=download&color=0a84ff" alt="Latest release"></a>
   <a href="https://github.com/Dharma-09/echolock/actions/workflows/build.yml"><img src="https://github.com/Dharma-09/echolock/actions/workflows/build.yml/badge.svg" alt="Build"></a>
   <img src="https://img.shields.io/badge/macOS-13%2B-1d1d1f" alt="macOS 13 or later">
-  <img src="https://img.shields.io/badge/Apple%20silicon%20%26%20Intel-universal-1d1d1f" alt="Universal">
+  <img src="https://img.shields.io/badge/Apple%20silicon-M1%20or%20later-1d1d1f" alt="Apple silicon, M1 or later">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-30d158" alt="MIT licence"></a>
   <a href="https://github.com/Dharma-09/echolock/stargazers"><img src="https://img.shields.io/github/stars/Dharma-09/echolock?style=flat&color=ff9f0a" alt="Stars"></a>
 </p>
@@ -49,7 +49,7 @@ xattr -dr com.apple.quarantine "/Applications/Echolock.app"
 
 **Update** with `brew upgrade --cask echolock`. **Remove** with `brew uninstall --cask --zap echolock`.
 
-Requires macOS 13 Ventura or later. Universal: runs natively on Apple silicon and Intel.
+Requires macOS 13 Ventura or later. Apple silicon only (M1 or later).
 
 ## How it behaves
 
