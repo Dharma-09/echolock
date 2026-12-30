@@ -3,12 +3,12 @@
 <p align="center"><b>Your Mac locks itself when you walk away. No camera, no Bluetooth, nothing to buy.</b></p>
 
 <p align="center">
-  <a href="https://github.com/Dharma-09/echolock/releases/latest"><img src="https://img.shields.io/github/v/release/Dharma-09/echolock?label=download&color=0a84ff" alt="Latest release"></a>
-  <a href="https://github.com/Dharma-09/echolock/actions/workflows/build.yml"><img src="https://github.com/Dharma-09/echolock/actions/workflows/build.yml/badge.svg" alt="Build"></a>
+  <a href="https://github.com/getstudionine/echolock/releases/latest"><img src="https://img.shields.io/github/v/release/getstudionine/echolock?label=download&color=0a84ff" alt="Latest release"></a>
+  <a href="https://github.com/getstudionine/echolock/actions/workflows/build.yml"><img src="https://github.com/getstudionine/echolock/actions/workflows/build.yml/badge.svg" alt="Build"></a>
   <img src="https://img.shields.io/badge/macOS-13%2B-1d1d1f" alt="macOS 13 or later">
   <img src="https://img.shields.io/badge/Apple%20silicon-M1%20or%20later-1d1d1f" alt="Apple silicon, M1 or later">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-30d158" alt="MIT licence"></a>
-  <a href="https://github.com/Dharma-09/echolock/stargazers"><img src="https://img.shields.io/github/stars/Dharma-09/echolock?style=flat&color=ff9f0a" alt="Stars"></a>
+  <a href="https://github.com/getstudionine/echolock/stargazers"><img src="https://img.shields.io/github/stars/getstudionine/echolock?style=flat&color=ff9f0a" alt="Stars"></a>
 </p>
 
 <p align="center">
@@ -16,9 +16,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Dharma-09/echolock/raw/main/docs/echolock-demo.mp4"><b>▶ Watch the 30-second demo</b></a>
-  · <a href="https://github.com/Dharma-09/echolock/raw/main/docs/echolock-ui.mp4">the real app (MP4)</a>
-  · <a href="https://github.com/Dharma-09/echolock/raw/main/docs/echolock-demo-vertical.mp4">vertical version</a>
+  <a href="https://github.com/getstudionine/echolock/raw/main/docs/echolock-demo.mp4"><b>▶ Watch the 30-second demo</b></a>
+  · <a href="https://github.com/getstudionine/echolock/raw/main/docs/echolock-ui.mp4">the real app (MP4)</a>
+  · <a href="https://github.com/getstudionine/echolock/raw/main/docs/echolock-demo-vertical.mp4">vertical version</a>
 </p>
 
 Echolock plays a tone too high for most people to hear through your MacBook's speakers and listens to its echo with the built-in microphone, like a bat. Someone sitting at a laptop is never perfectly still, so the echo wobbles. An empty room gives a steady echo. When the echo goes still, Echolock locks your Mac.
@@ -33,11 +33,11 @@ Echolock plays a tone too high for most people to hear through your MacBook's sp
 **Homebrew** (recommended):
 
 ```sh
-brew tap dharma-09/studionine https://github.com/Dharma-09/studionine
+brew tap getstudionine/studionine https://github.com/getstudionine/studionine
 brew install --cask echolock
 ```
 
-**Or download** the `.dmg` from the [latest release](https://github.com/Dharma-09/echolock/releases/latest), open it and drag Echolock to Applications.
+**Or download** the `.dmg` from the [latest release](https://github.com/getstudionine/echolock/releases/latest), open it and drag Echolock to Applications.
 
 **First launch.** Echolock isn't notarised by Apple yet, so macOS may block it the first time. Open it once, then go to **System Settings > Privacy & Security** and click **Open Anyway**. Or run:
 
@@ -73,7 +73,7 @@ Requires macOS 13 Ventura or later and a Mac with built-in speakers and a microp
 To see whether your Mac and room work before trusting it to lock:
 
 ```sh
-git clone https://github.com/Dharma-09/echolock && cd echolock
+git clone https://github.com/getstudionine/echolock && cd echolock
 swift run sonar-probe          # or: swift run sonar-probe 19000
 ```
 
@@ -114,7 +114,7 @@ swift test                  # DSP and decision tests (macOS or Linux)
   <img src="docs/echolock-light.png" width="360" alt="Echolock menu, light mode"> <img src="docs/echolock-dark.png" width="360" alt="Echolock menu, dark mode">
 </p>
 
-On macOS 26 Tahoe, Echolock uses Liquid Glass; on earlier macOS it keeps the classic look. [Download the demo video](https://github.com/Dharma-09/echolock/raw/main/docs/echolock-ui.mp4) (MP4).
+On macOS 26 Tahoe, Echolock uses Liquid Glass; on earlier macOS it keeps the classic look. [Download the demo video](https://github.com/getstudionine/echolock/raw/main/docs/echolock-ui.mp4) (MP4).
 
 These are recorded from the real app on a macOS 26 build machine: `Echolock --showcase out.png [--dark]` saves a screenshot and `Echolock --demo out.mp4` records the demo.
 
@@ -124,8 +124,8 @@ Issues and pull requests are welcome. Run `swift test` before you open one; the 
 
 ## Star history
 
-<a href="https://star-history.com/#Dharma-09/echolock&Date">
-  <img src="https://api.star-history.com/svg?repos=Dharma-09/echolock&type=Date" alt="Star history chart" width="600">
+<a href="https://star-history.com/#getstudionine/echolock&Date">
+  <img src="https://api.star-history.com/svg?repos=getstudionine/echolock&type=Date" alt="Star history chart" width="600">
 </a>
 
 If Echolock is useful to you, a star helps other people find it.

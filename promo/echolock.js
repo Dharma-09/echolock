@@ -346,7 +346,7 @@ function drawEcholock(ctx, W, H, t) {
   L.endCard(ctx, W, H, t, L.span(t, 23.6, 24.3), {
     name: 'Echolock',
     line: 'Walk away and your Mac locks. No camera needed.',
-    cmd: 'github.com/Dharma-09/echolock',
+    cmd: 'github.com/getstudionine/echolock',
     url: 'Download free on GitHub, or install with Homebrew',
     accent: TEAL,
   });
